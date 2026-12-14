@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio Pribadi - Web Developer</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts: Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Variabel Warna Light Mode (Default saat toggle ke Light) */
+      :root,
+      [data-bs-theme="light"] {
+        --primary-orange: #fd6f00;
+        --primary-orange-hover: #e06200;
+        --bg-main: #ffffff;
+        --bg-secondary: #f8f9fa;
+        --card-bg: #ffffff;
+        --border-color: #e9ecef;
+        --text-heading: #212529;
+        --text-muted-custom: #6c757d;
+        --navbar-bg: rgba(255, 255, 255, 0.9);
+        --soft-orange: #fff3e8;
+        --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      }
+
+      /* Variabel Warna Dark Mode */
+      [data-bs-theme="dark"] {
+        --primary-orange: #fd6f00;
+        --primary-orange-hover: #ff8224;
+        --bg-main: #0f1115;
+        --bg-secondary: #161920;
+        --card-bg: #1d212b;
+        --border-color: #2a2f3d;
+        --text-heading: #f8f9fa;
+        --text-muted-custom: #adb5bd;
+        --navbar-bg: rgba(15, 17, 21, 0.9);
+        --soft-orange: rgba(253, 111, 0, 0.14);
+        --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-heading);
+        scroll-behavior: smooth;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      /* Utility Class Dinamis */
+      .text-orange {
+        color: var(--primary-orange) !important;
+      }
+      .bg-orange {
+        background-color: var(--primary-orange) !important;
+      }
+      .bg-section-main {
+        background-color: var(--bg-main);
+        transition: background-color 0.3s ease;
+      }
+      .bg-section-secondary {
+        background-color: var(--bg-secondary);
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+        transition: background-color 0.3s ease;
+      }
+      .text-dynamic-heading {
+        color: var(--text-heading) !important;
+      }
+      .text-dynamic-muted {
+        color: var(--text-muted-custom) !important;
+      }
+
+      /* Tombol Utama Oranye */
+      .btn-orange {
+        background-color: var(--primary-orange);
+        color: #fff;
+        border: none;
+        transition: all 0.3s ease;
+      }
+      .btn-orange:hover {
+        background-color: var(--primary-orange-hover);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(253, 111, 0, 0.35);
+      }
+
+      /* Tombol Toggle Theme */
+      .btn-theme-toggle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-heading);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+      .btn-theme-toggle:hover {
+        border-color: var(--primary-orange);
+        color: var(--primary-orange);
+        transform: rotate(15deg);
+      }
+
+      /* Navbar */
+      .navbar-custom {
+        background-color: var(--navbar-bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-color);
+        transition: background-color 0.3s ease;
+      }
+      .navbar-nav .nav-link {
+        font-weight: 500;
+        color: var(--text-heading);
+        transition: color 0.3s ease;
+      }
+      .navbar-nav .nav-link:hover {
+        color: var(--primary-orange);
+      }
+
+      /* Hero Image Responsive (HP vs Tablet/PC) */
+      .hero-img-wrapper {
+        position: relative;
+        display: inline-block;
+        padding: 8px;
+        border-radius: 50%;
+        border: 3px solid var(--primary-orange);
+        box-shadow: 0 0 25px rgba(253, 111, 0, 0.22);
+        transition: transform 0.4s ease;
+      }
+      .hero-img-wrapper:hover {
+        transform: scale(1.03);
+      }
+      .hero-img {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+      @media (min-width: 768px) {
+        .hero-img {
+          width: 300px;
+          height: 300px;
+        }
+      }
+
+      /* Social Icon Hover */
+      .social-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-heading);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .social-link:hover {
+        background-color: var(--primary-orange);
+        border-color: var(--primary-orange);
+        color: #fff;
+        transform: translateY(-3px);
+      }
+
+      /* Biodata Card */
+      .biodata-box {
+        padding: 20px;
+        border-radius: 12px;
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        box-shadow: var(--card-shadow);
+        transition: all 0.3s ease;
+        height: 100%;
+      }
+      .biodata-box:hover {
+        border-color: var(--primary-orange);
+        transform: translateY(-4px);
+      }
+      .icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        background-color: var(--soft-orange);
+        color: var(--primary-orange);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+      }
+
+      /* Portfolio Card */
+      .project-card {
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.35s ease;
+        background-color: var(--card-bg);
+        box-shadow: var(--card-shadow);
+      }
+      .project-card:hover {
+        border-color: var(--primary-orange);
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(253, 111, 0, 0.16);
+      }
+      .project-img-container {
+        background-color: var(--soft-orange);
+        padding: 24px 24px 0 24px;
+        overflow: hidden;
+      }
+      .project-img-container img {
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+        transition: transform 0.4s ease;
+        height: 200px;
+        width: 100%;
+        object-fit: cover;
+      }
+      .project-card:hover .project-img-container img {
+        transform: scale(1.05);
+      }
+
+      /* Carousel & Modal */
+      .carousel-card-custom {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        box-shadow: var(--card-shadow);
+      }
+      .modal-content {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. NAVBAR (Dengan Toggle Theme & Hamburger Menu) -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+      <div class="container">
+        <a
+          class="navbar-brand fw-bold fs-4 text-dynamic-heading"
+          href="#header"
+        >
+          <span class="bg-orange text-white px-2 py-1 rounded me-1">HF</span
+          >Husni<span class="text-orange">Dev</span>
+        </a>
+
+        <!-- Kontrol di Mobile: Tombol Theme + Hamburger -->
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+          <button
+            class="btn-theme-toggle themeToggleBtn"
+            aria-label="Ganti Tema"
+            title="Ganti Tema Dark/Light"
+          >
+            <i class="bi bi-sun-fill themeIcon"></i>
+          </button>
+          <button
+            class="navbar-toggler border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul
+            class="navbar-nav ms-auto align-items-lg-center gap-lg-3 text-center py-2 py-lg-0"
+          >
+            <li class="nav-item">
+              <a class="nav-link" href="#header">Header</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#biodata">Biodata</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#portofolio">Portofolio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#testimoni">Testimoni</a>
+            </li>
+            <!-- Tombol Theme di Desktop -->
+            <li class="nav-item d-none d-lg-block">
+              <button
+                class="btn-theme-toggle themeToggleBtn"
+                aria-label="Ganti Tema"
+                title="Ganti Tema Dark/Light"
+              >
+                <i class="bi bi-sun-fill themeIcon"></i>
+              </button>
+            </li>
+            <li class="nav-item mt-2 mt-lg-0">
+              <button
+                class="btn btn-orange px-4 py-2 rounded-pill fw-medium"
+                data-bs-toggle="modal"
+                data-bs-target="#hireModal"
+              >
+                Hubungi Saya
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 2. HERO / HEADER SECTION -->
+    <section id="header" class="py-5 bg-section-main">
+      <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+          <!-- Kolom Kiri -->
+          <div class="col-lg-7 text-center text-lg-start order-2 order-lg-1">
+            <p class="fw-semibold text-dynamic-muted mb-1">Halo, Saya</p>
+            <h4 class="text-orange fw-bold mb-2">Husni Fauzi</h4>
+            <h1
+              class="display-4 text-dynamic-heading mb-3"
+              style="font-weight: 800"
+            >
+              Front-End <br /><span class="text-orange">Web Developer</span>
+            </h1>
+            <p class="text-dynamic-muted mb-4 pe-lg-5">
+              Selamat datang di website portofolio saya. Saya membangun
+              antarmuka web yang bersih, responsif, dan interaktif menggunakan
+              HTML, CSS, JavaScript, dan Bootstrap.
+            </p>
+            <div
+              class="d-flex gap-3 justify-content-center justify-content-lg-start"
+            >
+              <button
+                class="btn btn-orange px-4 py-2 rounded-3 fw-semibold"
+                data-bs-toggle="modal"
+                data-bs-target="#hireModal"
+              >
+                Pelajari Lebih Lanjut
+              </button>
+              <a
+                href="#portofolio"
+                class="btn btn-outline-secondary px-4 py-2 rounded-3 fw-semibold text-dynamic-heading"
+              >
+                Lihat Karya
+              </a>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan -->
+          <div class="col-lg-5 text-center order-1 order-lg-2">
+            <div class="hero-img-wrapper mb-3">
+              <img src="image/profile.jpg" alt="Foto Profil" class="hero-img" />
+            </div>
+            <div class="d-flex justify-content-center gap-2 mt-2">
+              <a href="https://github.com/bausedogawa" class="social-link"
+                ><i class="bi bi-github"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/in/husnii-fauzi96/"
+                class="social-link"
+                ><i class="bi bi-linkedin"></i
+              ></a>
+              <a href="https://www.instagram.com/baus_bcde/" class="social-link"
+                ><i class="bi bi-instagram"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT ME / BIODATA SECTION -->
+    <section id="biodata" class="py-5 bg-section-secondary">
+      <div class="container py-lg-3">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold text-dynamic-heading">About Me</h2>
+          <p class="text-dynamic-muted mx-auto" style="max-width: 600px">
+            Perkenalan singkat mengenai latar belakang pendidikan, kontak, serta
+            minat saya di dunia pengembangan web.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="biodata-box d-flex align-items-center gap-3">
+              <div class="icon-box"><i class="bi bi-person-fill"></i></div>
+              <div>
+                <h6 class="fw-bold text-dynamic-heading mb-1">Full Name</h6>
+                <p class="text-dynamic-muted small mb-0">Husni Fauzi</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="biodata-box d-flex align-items-center gap-3">
+              <div class="icon-box"><i class="bi bi-mortarboard-fill"></i></div>
+              <div>
+                <h6 class="fw-bold text-dynamic-heading mb-1">Education</h6>
+                <p class="text-dynamic-muted small mb-0">
+                  Mahasiswa Fakultas Ekonomi Managemen, Universitas Pamulang
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="biodata-box d-flex align-items-center gap-3">
+              <div class="icon-box"><i class="bi bi-briefcase-fill"></i></div>
+              <div>
+                <h6 class="fw-bold text-dynamic-heading mb-1">Pekerjaan</h6>
+                <p class="text-dynamic-muted small mb-0">
+                  Web Developer & Freelancer
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="biodata-box d-flex align-items-center gap-3">
+              <div class="icon-box"><i class="bi bi-envelope-fill"></i></div>
+              <div>
+                <h6 class="fw-bold text-dynamic-heading mb-1">Contact</h6>
+                <p class="text-dynamic-muted small mb-0">
+                  husni.fauzii96@gmail.com
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="biodata-box d-flex align-items-center gap-3">
+              <div class="icon-box"><i class="bi bi-controller"></i></div>
+              <div>
+                <h6 class="fw-bold text-dynamic-heading mb-1">Hobi</h6>
+                <p class="text-dynamic-muted small mb-0">
+                  Coding, Game, Hiking, Riding
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="biodata-box d-flex align-items-center gap-3">
+              <div class="icon-box"><i class="bi bi-geo-alt-fill"></i></div>
+              <div>
+                <h6 class="fw-bold text-dynamic-heading mb-1">Alamat</h6>
+                <p class="text-dynamic-muted small mb-0">
+                  Pamulang, Tangerang Selatan
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PORTOFOLIO SECTION -->
+    <section id="portofolio" class="py-5 bg-section-main">
+      <div class="container py-lg-3">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold text-dynamic-heading">Portofolio</h2>
+          <p class="text-dynamic-muted mx-auto" style="max-width: 600px">
+            Beberapa proyek desain web dan landing page yang telah saya
+            kerjakan. Klik kartu untuk melihat detail proyek.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Proyek 1 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card project-card h-100">
+              <div class="project-img-container">
+                <img
+                  src="image/Project-KopiPokebub.png"
+                  alt="Proyek Kopi Pokebub Landing Page"
+                />
+              </div>
+              <div class="card-body p-4">
+                <span class="text-orange small fw-semibold">Web Design</span>
+                <h5 class="card-title fw-bold text-dynamic-heading mt-1">
+                  Coffee Shop Project - Kopi Pokebub
+                </h5>
+                <p class="card-text text-dynamic-muted small">
+                  Website katalog menu kopi kekinian dengan tampilan interaktif
+                  dan responsif.
+                </p>
+                <button
+                  class="btn btn-sm btn-outline-secondary text-dynamic-heading rounded-pill px-3 mt-2"
+                  data-bs-toggle="modal"
+                  data-bs-target="#projectModal1"
+                >
+                  Detail Proyek <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Proyek 2 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card project-card h-100">
+              <div class="project-img-container">
+                <img
+                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80"
+                  alt="Proyek 2"
+                />
+              </div>
+              <div class="card-body p-4">
+                <span class="text-orange small fw-semibold">Dashboard UI</span>
+                <h5 class="card-title fw-bold text-dynamic-heading mt-1">
+                  Surya Hub Analytics
+                </h5>
+                <p class="card-text text-dynamic-muted small">
+                  Visualisasi data efektivitas program loyalitas pelanggan
+                  berbasis web.
+                </p>
+                <button
+                  class="btn btn-sm btn-outline-secondary text-dynamic-heading rounded-pill px-3 mt-2"
+                  data-bs-toggle="modal"
+                  data-bs-target="#projectModal2"
+                >
+                  Detail Proyek <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Proyek 3 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card project-card h-100">
+              <div class="project-img-container">
+                <img
+                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+                  alt="Proyek 3"
+                />
+              </div>
+              <div class="card-body p-4">
+                <span class="text-orange small fw-semibold"
+                  >Company Profile</span
+                >
+                <h5 class="card-title fw-bold text-dynamic-heading mt-1">
+                  E-Commerce Storefront
+                </h5>
+                <p class="card-text text-dynamic-muted small">
+                  Halaman toko online modern dengan sistem keranjang belanja dan
+                  filter produk.
+                </p>
+                <button
+                  class="btn btn-sm btn-outline-secondary text-dynamic-heading rounded-pill px-3 mt-2"
+                  data-bs-toggle="modal"
+                  data-bs-target="#projectModal3"
+                >
+                  Detail Proyek <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KOMPONEN CAROUSEL -->
+    <section id="testimoni" class="py-5 bg-section-secondary">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h3 class="fw-bold text-dynamic-heading">Testimoni Klien</h3>
+          <p class="text-dynamic-muted small">
+            Apa kata mereka yang pernah bekerja sama dengan saya
+          </p>
+        </div>
+
+        <div
+          id="testimonialCarousel"
+          class="carousel slide mx-auto"
+          data-bs-ride="carousel"
+          style="max-width: 750px"
+        >
+          <div
+            class="carousel-inner carousel-card-custom p-4 p-md-5 rounded-4 text-center"
+          >
+            <div class="carousel-item active">
+              <i class="bi bi-quote fs-1 text-orange"></i>
+              <p class="fst-italic text-dynamic-heading mb-3">
+                "Hasil desain landing page sangat rapi, cepat diakses di HP
+                maupun laptop, dan komunikasinya sangat enak."
+              </p>
+              <h6 class="fw-bold text-dynamic-heading mb-0">Andi Pratama</h6>
+              <small class="text-orange">Owner Kedai Kopi Lokal</small>
+            </div>
+            <div class="carousel-item">
+              <i class="bi bi-quote fs-1 text-orange"></i>
+              <p class="fst-italic text-dynamic-heading mb-3">
+                "Struktur kode Bootstrap-nya bersih dan mudah dikelola.
+                Pengerjaan selesai tepat waktu sesuai mockup."
+              </p>
+              <h6 class="fw-bold text-dynamic-heading mb-0">Siti Rahmawati</h6>
+              <small class="text-orange">Project Manager</small>
+            </div>
+          </div>
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#testimonialCarousel"
+            data-bs-slide="prev"
+          >
+            <span
+              class="carousel-control-prev-icon bg-orange rounded-circle p-2"
+              aria-hidden="true"
+            ></span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#testimonialCarousel"
+            data-bs-slide="next"
+          >
+            <span
+              class="carousel-control-next-icon bg-orange rounded-circle p-2"
+              aria-hidden="true"
+            ></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-section-main text-dynamic-muted text-center py-4">
+      <div class="container">
+        <p class="mb-0 small">
+          © 2026 <span class="text-orange fw-bold">HusniDev</span>. Dibuat
+          dengan Bootstrap 5 & Hosted on GitHub Pages.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Modal Hubungi Saya -->
+    <div class="modal fade" id="hireModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold text-dynamic-heading">
+              Mulai Kolaborasi
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p class="text-dynamic-muted small">
+              Tertarik membuat website atau landing page? Kirim pesan singkat di
+              bawah ini:
+            </p>
+            <form>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Nama Anda</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Masukkan nama lengkap"
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="nama@email.com"
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold"
+                  >Pesan / Kebutuhan Proyek</label
+                >
+                <textarea
+                  class="form-control"
+                  rows="3"
+                  placeholder="Ceritakan kebutuhan website Anda..."
+                ></textarea>
+              </div>
+              <button
+                type="button"
+                class="btn btn-orange w-100 rounded-3 fw-semibold"
+                data-bs-dismiss="modal"
+              >
+                Kirim Pesan
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Proyek 1 -->
+    <div class="modal fade" id="projectModal1" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold text-dynamic-heading">
+              Kopi Pokebub Landing Page
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80"
+              class="img-fluid rounded-3 mb-3"
+              alt="Proyek 1"
+            />
+            <p class="small text-dynamic-muted">
+              Proyek ini dibangun menggunakan HTML5, CSS3, dan Bootstrap Grid
+              System untuk menampilkan katalog produk minuman kopi beserta
+              informasi promo dan lokasi gerai.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Proyek 2 -->
+    <div class="modal fade" id="projectModal2" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold text-dynamic-heading">
+              Surya Hub Analytics
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80"
+              class="img-fluid rounded-3 mb-3"
+              alt="Proyek 2"
+            />
+            <p class="small text-dynamic-muted">
+              Antarmuka dashboard untuk memantau performa anggota loyalitas,
+              grafik penjualan bulanan, dan laporan transaksi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Proyek 3 -->
+    <div class="modal fade" id="projectModal3" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold text-dynamic-heading">
+              E-Commerce Storefront
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+              class="img-fluid rounded-3 mb-3"
+              alt="Proyek 3"
+            />
+            <p class="small text-dynamic-muted">
+              Desain toko online responsif dengan fitur modal detail barang,
+              galeri foto, dan navigasi kategori yang ramah pengguna.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script Toggle Dark / Light Mode -->
+    <script>
+      const htmlEl = document.documentElement;
+      const toggleButtons = document.querySelectorAll(".themeToggleBtn");
+      const themeIcons = document.querySelectorAll(".themeIcon");
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute("data-bs-theme", theme);
+        localStorage.setItem("portfolio-theme", theme);
+
+        // Ubah ikon matahari (saat dark) <-> bulan (saat light)
+        themeIcons.forEach((icon) => {
+          if (theme === "dark") {
+            icon.classList.remove("bi-moon-stars-fill");
+            icon.classList.add("bi-sun-fill");
+          } else {
+            icon.classList.remove("bi-sun-fill");
+            icon.classList.add("bi-moon-stars-fill");
+          }
+        });
+      }
+
+      // Cek tema tersimpan saat halaman dibuka (default: dark)
+      const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+      applyTheme(savedTheme);
+
+      // Event klik pada tombol toggle (baik versi mobile maupun desktop)
+      toggleButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const currentTheme = htmlEl.getAttribute("data-bs-theme");
+          const nextTheme = currentTheme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+        });
+      });
+    </script>
+  </body>
+</html>
